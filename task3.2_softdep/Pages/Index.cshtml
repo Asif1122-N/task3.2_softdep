@@ -1,0 +1,24 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Calculator";
+}
+<h1>Asf's Add/Sub Calculator</h1>
+
+<form method="post" class="form">
+    <label>Number 1</label>
+    <input asp-for="Num1" type="number" step="any" />
+    <br />
+
+    <label>Number 2</label>
+    <input asp-for="Num2" type="number" step="any" />
+    <br />
+
+    <button type="submit" asp-page-handler="Add">Add</button>
+    <button type="submit" asp-page-handler="Subtract">Subtract</button>
+</form>
+
+@if (Model.HasResult)
+{
+    <p><strong>Result:</strong> @Model.Result</p>
+}
